@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Bufa Mexican Restaurant · Westminster, CO</title>
+  <meta name="description" content="Discover the flavors of Mexico beyond the familiar. Regional Mexican cuisine rooted in Zacatecas, served in Westminster, Colorado." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1f35;
+      --navy-light: #1a3352;
+      --cream: #f5edd8;
+      --cream-dark: #e8d9b8;
+      --cream-deeper: #d4c49a;
+      --red: #8b1a1a;
+      --red-bright: #a52020;
+      --gold: #c8973a;
+      --gold-light: #e0b050;
+      --cantera: #c4687a;
+      --cantera-dark: #a0485a;
+      --cantera-light: #f0d0d6;
+      --text-dark: #1a1008;
+      --text-mid: #4a3520;
+      --text-light: #8a7558;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announcement {
+      background: var(--navy);
+      color: var(--cream-dark);
+      text-align: center;
+      padding: 8px 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .announcement span { color: var(--gold); margin: 0 6px; }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--cream);
+      border-bottom: 1px solid var(--cream-deeper);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Language Toggle */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--cream-dark);
+      border: 1px solid var(--cream-deeper);
+      border-radius: 100px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-light);
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .order-btn {
+      background: var(--red);
+      color: var(--cream);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .order-btn:hover { background: var(--red-bright); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--navy);
+      transition: all 0.3s;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--cream);
+      border-top: 1px solid var(--cream-deeper);
+      padding: 1.5rem 2rem;
+      gap: 1.25rem;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(13,31,53,0.12);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+    }
+    .mobile-menu .lang-toggle { align-self: flex-start; }
+    .mobile-menu .order-btn { align-self: flex-start; }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 92vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(13,31,53,0.1) 0%,
+        rgba(13,31,53,0.15) 40%,
+        rgba(13,31,53,0.75) 75%,
+        rgba(13,31,53,0.92) 100%
+      );
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 3rem 3rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .hero-stamp::before, .hero-stamp::after {
+      content: '✦';
+      font-size: 8px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.0;
+      margin-bottom: 0.75rem;
+    }
+    .hero-title em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-tagline {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      font-style: italic;
+      color: rgba(245,237,216,0.85);
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--cream);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover { background: var(--red-bright); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 13px 32px;
+      border: 1px solid rgba(245,237,216,0.5);
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      border-color: var(--cream);
+      background: rgba(245,237,216,0.08);
+    }
+
+    /* ── DIVIDER ── */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0 auto;
+      max-width: 300px;
+      padding: 2rem 0;
+    }
+    .ornament-divider::before, .ornament-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--cream-deeper);
+    }
+    .ornament-divider span {
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    /* ── FEATURE STRIP ── */
+    .feature-strip {
+      background: var(--navy);
+      padding: 2.5rem 2rem;
+    }
+    .feature-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+    }
+    .feature-item {
+      text-align: center;
+      color: var(--cream-dark);
+    }
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .feature-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .feature-desc {
+      font-size: 13px;
+      color: rgba(245,237,216,0.6);
+      line-height: 1.5;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 5rem 2rem;
+    }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-alt { background: var(--cream-dark); }
+
+    .section-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .section-body {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+      max-width: 640px;
+    }
+
+    /* ── ABOUT SECTION ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .passport-card {
+      background: var(--navy);
+      padding: 2.5rem;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .passport-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #006847 0%, #006847 14.2%,
+        #c4687a 14.2%, #c4687a 28.4%,
+        #fff 28.4%, #fff 42.6%,
+        #ce1126 42.6%, #ce1126 56.8%,
+        #f0c93a 56.8%, #f0c93a 71%,
+        #1a3352 71%, #1a3352 85.2%,
+        #5b92c4 85.2%, #5b92c4 100%
+      );
+    }
+    .passport-header {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .passport-route {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .passport-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--cream);
+    }
+    .passport-arrow {
+      color: var(--gold);
+      font-size: 20px;
+      flex: 1;
+      text-align: center;
+    }
+    .passport-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-top: 1px solid rgba(245,237,216,0.15);
+      padding-top: 1.5rem;
+    }
+    .passport-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    .passport-key {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,0.45);
+    }
+    .passport-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+    }
+    .passport-stamp {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      width: 70px;
+      height: 70px;
+      border: 2px solid rgba(200,151,58,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+    .passport-stamp-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1.3;
+    }
+
+    /* ── BENTO GRID ── */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1px;
+      background: var(--cream-deeper);
+      margin-top: 4rem;
+    }
+    .bento-cell {
+      background: var(--cream);
+      padding: 2.5rem;
+    }
+    .bento-cell.navy { background: var(--navy); }
+    .bento-cell.yellow { background: #f0c93a; }
+    .bento-cell.yellow .bento-cell-label { color: #7a5a00; }
+    .bento-cell.yellow .bento-cell-title { color: #1a1008; }
+    .bento-cell.yellow .bento-cell-body { color: #2a1a00; }
+    .bento-cell.yellow .bento-cell-link { color: var(--cantera); border-bottom-color: var(--cantera); }
+    .bento-cell-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .bento-cell-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .bento-cell.navy .bento-cell-title,
+    .bento-cell.red .bento-cell-title { color: var(--cream); }
+    .bento-cell-body {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-top: 0.5rem;
+    }
+    .bento-cell.navy .bento-cell-body { color: rgba(245,237,216,0.65); }
+    .bento-cell.red .bento-cell-body { color: rgba(245,237,216,0.8); }
+    .bento-cell-link {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      cursor: pointer;
+      background: none;
+      border-left: none;
+      border-top: none;
+      border-right: none;
+    }
+
+    /* ── MENU PAGE ── */
+    .menu-hero {
+      background: var(--navy);
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+    }
+    .menu-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--cream);
+    }
+    .menu-hero-sub {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      color: rgba(245,237,216,0.65);
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .menu-notice {
+      background: var(--cream-dark);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      font-size: 13px;
+      color: var(--text-mid);
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .menu-section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--navy);
+    }
+    .menu-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .menu-section-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .menu-item {
+      background: white;
+      border: 1px solid var(--cream-deeper);
+      padding: 1.5rem;
+      position: relative;
+    }
+    .menu-item-img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: var(--cream-dark);
+      margin-bottom: 1rem;
+      display: block;
+      padding: 0.5rem;
+    }
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .menu-item-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--red);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .menu-item-desc {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+    .menu-item-desc-es {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 0.5rem;
+      line-height: 1.6;
+    }
+    .menu-badge {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      margin-top: 0.75rem;
+    }
+    .badge-regional { background: var(--navy); color: var(--gold); }
+    .badge-favorite { background: var(--gold); color: var(--navy); }
+
+    /* ── BLOG SECTION ── */
+    .blog-card {
+      background: white;
+      border: 1px solid var(--cream-deeper);
+      padding: 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      max-width: 760px;
+    }
+    .blog-card-icon {
+      font-size: 3rem;
+      flex-shrink: 0;
+    }
+    .blog-card-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .blog-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+    .blog-card-body {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── CONTACT / HOURS ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .info-block { margin-bottom: 2rem; }
+    .info-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .info-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+    .info-sub {
+      font-size: 14px;
+      color: var(--text-mid);
+      margin-top: 4px;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .social-link {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      border: 1px solid var(--navy);
+      padding: 8px 16px;
+      transition: all 0.2s;
+    }
+    .social-link:hover { background: var(--navy); color: var(--cream); }
+
+    .map-embed {
+      width: 100%;
+      height: 320px;
+      border: none;
+      filter: grayscale(20%);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: var(--cream-dark);
+      padding: 2.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--cream);
+    }
+    .footer-route {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,237,216,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(245,237,216,0.35);
+      text-align: right;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .order-btn { display: none; }
+      .lang-toggle { display: none; }
+      .hamburger { display: flex; }
+      nav { position: relative; }
+
+      .hero-content { padding: 2rem 1.5rem 3rem; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .bento { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+
+      .menu-items { grid-template-columns: 1fr; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-copy { text-align: left; }
+
+      .blog-card { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    <span>✦</span>
+    <span class="en-text">Now Open · 7124 Federal Blvd, Westminster · Order via DoorDash</span>
+    <span class="es-text" style="display:none">Ahora Abierto · 7124 Federal Blvd, Westminster · Pide por DoorDash</span>
+    <span>✦</span>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#" onclick="showPage('home')">
+        <span class="nav-logo-main">La Bufa</span>
+        <span class="nav-logo-sub">Mexican Restaurant</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home')"><span class="en-text">Our Story</span><span class="es-text" style="display:none">Nuestra Historia</span></a></li>
+        <li><a href="#" onclick="showPage('menu')"><span class="en-text">Menu</span><span class="es-text" style="display:none">Menú</span></a></li>
+        <li><a href="#" onclick="showPage('blog')"><span class="en-text">Blog</span><span class="es-text" style="display:none">Blog</span></a></li>
+        <li><a href="#" onclick="showPage('contact')"><span class="en-text">Find Us</span><span class="es-text" style="display:none">Encuéntranos</span></a></li>
+        <li><a href="#" onclick="showPage('explore')"><span class="en-text">Explore</span><span class="es-text" style="display:none">Explora</span></a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" onclick="setLang('es')">ES</button>
+        </div>
+        <a class="order-btn" href="https://www.doordash.com" target="_blank">
+          <span class="en-text">Order Online</span>
+          <span class="es-text" style="display:none">Ordenar</span>
+        </a>
+      </div>
+
+      <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#" onclick="showPage('home');toggleMobile()"><span class="en-text">Our Story</span><span class="es-text" style="display:none">Nuestra Historia</span></a>
+      <a href="#" onclick="showPage('menu');toggleMobile()"><span class="en-text">Menu</span><span class="es-text" style="display:none">Menú</span></a>
+      <a href="#" onclick="showPage('blog');toggleMobile()"><span class="en-text">Blog</span><span class="es-text" style="display:none">Blog</span></a>
+      <a href="#" onclick="showPage('contact');toggleMobile()"><span class="en-text">Find Us</span><span class="es-text" style="display:none">Encuéntranos</span></a>
+      <a href="#" onclick="showPage('explore');toggleMobile()"><span class="en-text">Explore</span><span class="es-text" style="display:none">Explora</span></a>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('es')">ES</button>
+      </div>
+      <a class="order-btn" href="https://www.doordash.com" target="_blank">
+        <span class="en-text">Order Online</span>
+        <span class="es-text" style="display:none">Ordenar</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       HOME PAGE
+  ══════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <!-- Replace src with your actual hero image path -->
+      <img class="hero-img" src="gate_d303_1.jpg" alt="La Bufa Mexican Restaurant — Denver meets Zacatecas" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-stamp">
+          <span class="en-text">Boarding Now · Gate D303 · DEN → MEX</span>
+          <span class="es-text" style="display:none">Abordando · Puerta D303 · DEN → MEX</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="en-text">Discover the <em>Flavors</em><br>of Mexico</span>
+          <span class="es-text" style="display:none">Descubre los <em>Sabores</em><br>de México</span>
+        </h1>
+        <p class="hero-tagline">
+          <span class="en-text">Beyond the familiar — the flavors, stories, and traditions of Zacatecas, served in Westminster, Colorado.</span>
+          <span class="es-text" style="display:none">Más allá de lo conocido — los sabores, historias y tradiciones de Zacatecas, servidos en Westminster, Colorado.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#" onclick="showPage('menu')">
+            <span class="en-text">View Menu</span>
+            <span class="es-text" style="display:none">Ver Menú</span>
+          </a>
+          <a class="btn-outline" href="https://www.doordash.com" target="_blank">
+            <span class="en-text">Order on DoorDash</span>
+            <span class="es-text" style="display:none">Pedir por DoorDash</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Strip -->
+    <div class="feature-strip">
+      <div class="feature-strip-inner">
+        <div class="feature-item">
+          <span class="feature-icon">🌶️</span>
+          <span class="feature-label"><span class="en-text">Regional Mexican</span><span class="es-text" style="display:none">Cocina Regional</span></span>
+          <span class="feature-desc"><span class="en-text">Rooted in Zacatecas, made with love</span><span class="es-text" style="display:none">Con raíces en Zacatecas</span></span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">👨‍🍳</span>
+          <span class="feature-label"><span class="en-text">Family Kitchen</span><span class="es-text" style="display:none">Cocina Familiar</span></span>
+          <span class="feature-desc"><span class="en-text">Generational recipes, cooked daily</span><span class="es-text" style="display:none">Recetas de generación en generación</span></span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🗺️</span>
+          <span class="feature-label"><span class="en-text">Know Mexico</span><span class="es-text" style="display:none">Conoce México</span></span>
+          <span class="feature-desc"><span class="en-text">Every dish tells a regional story</span><span class="es-text" style="display:none">Cada plato cuenta una historia</span></span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📍</span>
+          <span class="feature-label">Westminster, CO</span>
+          <span class="feature-desc">7124 Federal Blvd · Mon–Thu 9AM–9PM · Fri 9AM–10PM · Sat–Sun 8AM–10PM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="about-grid">
+          <div>
+            <span class="section-eyebrow"><span class="en-text">Our Story</span><span class="es-text" style="display:none">Nuestra Historia</span></span>
+            <h2 class="section-title">
+              <span class="en-text">Between Two Worlds,<br>One Table</span>
+              <span class="es-text" style="display:none">Entre Dos Tierras,<br>Una Mesa</span>
+            </h2>
+            <div class="section-body">
+              <p class="en-text">La Bufa is named after the iconic Cerro de La Bufa — the mountain that watches over Zacatecas, Mexico. It's where we come from. Our mother cooks every dish from recipes passed down through generations, the same way her mother taught her, and her mother before that.</p>
+              <p class="es-text" style="display:none">La Bufa lleva el nombre del icónico Cerro de La Bufa — la montaña que vigila Zacatecas, México. De ahí venimos. Nuestra madre cocina cada platillo con recetas heredadas de generación en generación, tal como su madre le enseñó a ella, y la madre de ella antes.</p>
+              <br>
+              <p class="en-text">We're a family between two worlds — raised in Colorado, rooted in Zacatecas. Our mission is simple: use food as a bridge. To show what Mexico really is — its depth, its regions, its flavors that go far beyond what most people have tasted.</p>
+              <p class="es-text" style="display:none">Somos una familia entre dos mundos — criados en Colorado, con raíces en Zacatecas. Nuestra misión es sencilla: usar la comida como puente. Para mostrar lo que México realmente es — su profundidad, sus regiones, sus sabores que van mucho más allá de lo que la mayoría ha probado.</p>
+            </div>
+            <div style="margin-top:2rem">
+              <a class="btn-primary" href="#" onclick="showPage('contact')">
+                <span class="en-text">Visit Us</span>
+                <span class="es-text" style="display:none">Visítanos</span>
+              </a>
+            </div>
+          </div>
+          <div class="about-visual">
+            <div class="passport-card">
+              <div class="passport-header">
+                <span class="en-text">✦ Boarding Pass · La Bufa Mexican Restaurant</span>
+                <span class="es-text" style="display:none">✦ Pase de Abordar · La Bufa Mexican Restaurant</span>
+              </div>
+              <div class="passport-route">
+                <span class="passport-city">DEN</span>
+                <span class="passport-arrow">────→</span>
+                <span class="passport-city">ZAC</span>
+              </div>
+              <div class="passport-detail">
+                <div class="passport-row">
+                  <span class="passport-key"><span class="en-text">Destination</span><span class="es-text" style="display:none">Destino</span></span>
+                  <span class="passport-val">La Bufa</span>
+                </div>
+                <div class="passport-row">
+                  <span class="passport-key"><span class="en-text">Origin</span><span class="es-text" style="display:none">Origen</span></span>
+                  <span class="passport-val">Fresnillo, Zacatecas</span>
+                </div>
+                <div class="passport-row">
+                  <span class="passport-key"><span class="en-text">Location</span><span class="es-text" style="display:none">Ubicación</span></span>
+                  <span class="passport-val">Westminster, CO</span>
+                </div>
+                <div class="passport-row">
+                  <span class="passport-key"><span class="en-text">Hours</span><span class="es-text" style="display:none">Horario</span></span>
+                  <span class="passport-val" style="font-size:11px;line-height:1.6;">
+                    Mon–Wed &amp; Thu: 9AM–9PM<br>
+                    Fri: 9AM–10PM<br>
+                    Sat–Sun: 8AM–10PM
+                  </span>
+                </div>
+                <div class="passport-row">
+                  <span class="passport-key">Gate</span>
+                  <span class="passport-val">D303</span>
+                </div>
+              </div>
+              <div class="passport-stamp">
+                <span class="passport-stamp-text">EST.<br>ZACATECAS<br>MEXICO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="bento">
+          <div class="bento-cell navy">
+            <span class="bento-cell-label"><span class="en-text">Our Mission</span><span class="es-text" style="display:none">Nuestra Misión</span></span>
+            <div class="bento-cell-title">
+              <span class="en-text">Know Mexico. Feel Mexico. Taste Mexico.</span>
+              <span class="es-text" style="display:none">Conoce México. Siente México. Saborea México.</span>
+            </div>
+            <p class="bento-cell-body">
+              <span class="en-text">Food is identity. When you know where your food comes from, you understand more about the world — and yourself.</span>
+              <span class="es-text" style="display:none">La comida es identidad. Cuando sabes de dónde viene tu comida, entiendes más del mundo — y de ti mismo.</span>
+            </p>
+          </div>
+          <div class="bento-cell">
+            <span class="bento-cell-label"><span class="en-text">Signature Dish</span><span class="es-text" style="display:none">Platillo Insignia</span></span>
+            <div class="bento-cell-title">Asado de Boda</div>
+            <p class="bento-cell-body">
+              <span class="en-text">A Zacatecas heirloom — slow-simmered pork in a rich homemade red sauce. You won't find this on most menus.</span>
+              <span class="es-text" style="display:none">Un tesoro de Zacatecas — carne de puerco cocinada lentamente en una rica salsa roja casera. No lo encontrarás en la mayoría de los menús.</span>
+            </p>
+            <button class="bento-cell-link" onclick="showPage('menu')">
+              <span class="en-text">See Full Menu →</span>
+              <span class="es-text" style="display:none">Ver Menú Completo →</span>
+            </button>
+          </div>
+          <div class="bento-cell yellow">
+            <span class="bento-cell-label"><span class="en-text">From the Blog</span><span class="es-text" style="display:none">Del Blog</span></span>
+            <div class="bento-cell-title">
+              <span class="en-text">500 Years of Chile Relleno History</span>
+              <span class="es-text" style="display:none">500 Años de Historia del Chile Relleno</span>
+            </div>
+            <p class="bento-cell-body">
+              <span class="en-text">From Aztec kitchens to convent nuns — the story behind one of Mexico's most beloved dishes.</span>
+              <span class="es-text" style="display:none">De las cocinas aztecas a las monjas del convento — la historia detrás de uno de los platillos más queridos de México.</span>
+            </p>
+            <button class="bento-cell-link" onclick="showPage('blog')">
+              <span class="en-text">Read More →</span>
+              <span class="es-text" style="display:none">Leer Más →</span>
+            </button>
+          </div>
+        </div>
+        <!-- Google Reviews Strip -->
+        <div class="section-alt" style="margin-top:3rem;padding:3rem 0;">
+          <div class="section-inner" style="text-align:center;">
+            <span class="section-eyebrow"><span class="en-text">What Our Guests Say</span><span class="es-text" style="display:none">Lo Que Dicen Nuestros Clientes</span></span>
+            <h2 class="section-title" style="margin-bottom:0.5rem;">
+              <span class="en-text">4.2 ⭐ · 592 Google Reviews</span>
+              <span class="es-text" style="display:none">4.2 ⭐ · 592 Reseñas en Google</span>
+            </h2>
+            <p class="section-body" style="margin:0 auto 1.5rem;text-align:center;">
+              <span class="en-text">We love hearing from you — every review helps us grow and share Zacatecas with more people.</span>
+              <span class="es-text" style="display:none">Nos encanta escucharlos — cada reseña nos ayuda a crecer y compartir Zacatecas con más personas.</span>
+            </p>
+            <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+              <a class="btn-primary" href="https://search.google.com/local/writereview?placeid=ChIJR6BIm2J6bIcRFNWCOHleJxQ" target="_blank">
+                <span class="en-text">⭐ Leave a Review</span>
+                <span class="es-text" style="display:none">⭐ Dejar una Reseña</span>
+              </a>
+              <a class="btn-outline" style="color:var(--navy);border-color:var(--navy);" href="https://search.google.com/local/reviews?placeid=ChIJR6BIm2J6bIcRFNWCOHleJxQ" target="_blank">
+                <span class="en-text">Read Reviews</span>
+                <span class="es-text" style="display:none">Leer Reseñas</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explore Teaser -->
+        <div style="background:var(--cantera);padding:2.5rem;margin-top:3rem;">
+          <span class="section-eyebrow" style="color:rgba(245,237,216,0.7);"><span class="en-text">State Series · Sticker Program</span><span class="es-text" style="display:none">Serie de Estados · Programa de Stickers</span></span>
+          <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:var(--cream);line-height:1.1;margin-bottom:0.75rem;">
+            <span class="en-text">Collect. Scan. Win.</span>
+            <span class="es-text" style="display:none">Colecciona. Escanea. Gana.</span>
+          </h2>
+          <p style="font-size:1rem;color:rgba(245,237,216,0.85);line-height:1.7;margin-bottom:1.5rem;max-width:560px;">
+            <span class="en-text">Every 2–3 months we feature a new Mexican or US state — its food, its story, its culture. Get a limited-edition numbered sticker. Scan on reveal day to see if you won a prize!</span>
+            <span class="es-text" style="display:none">Cada 2–3 meses presentamos un nuevo estado — su comida, su historia, su cultura. Consigue un sticker de edición limitada. ¡Escanea el día de revelación para ver si ganaste un premio!</span>
+          </p>
+          <button class="btn-outline" onclick="showPage('explore')" style="border-color:var(--cream);color:var(--cream);">
+            <span class="en-text">Coming Soon →</span>
+            <span class="es-text" style="display:none">Próximamente →</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MENU PAGE
+  ══════════════════════════════════════ -->
+  <div id="page-menu" class="page">
+
+    <div class="menu-hero">
+      <p class="section-eyebrow" style="color:var(--gold)">
+        <span class="en-text">Gate D303 · Westminster, CO · 720-535-7054</span>
+        <span class="es-text" style="display:none">Puerta D303 · Westminster, CO · 720-535-7054</span>
+      </p>
+      <h1 class="menu-hero-title">
+        <span class="en-text">Our Menu</span>
+        <span class="es-text" style="display:none">Nuestro Menú</span>
+      </h1>
+      <p class="menu-hero-sub">
+        <span class="en-text">Prices do not include tax · 15% gratuity added for parties of 5 or more</span>
+        <span class="es-text" style="display:none">Los precios no incluyen impuestos · Se agrega 15% de propina a mesas de 5 o más personas</span>
+      </p>
+      <a href="watermark_labufa_menu_v4-1.pdf" target="_blank" class="btn-primary" style="display:inline-block;margin-top:1.25rem;">
+        <span class="en-text">⬇ Download Full Menu PDF</span>
+        <span class="es-text" style="display:none">⬇ Descargar Menú Completo PDF</span>
+      </a>
+    </div>
+
+    <section class="section">
+      <div class="section-inner">
+
+        <div class="menu-notice">
+          <span class="en-text">⭐ House Favorite &nbsp;·&nbsp; 🗺 Regional Specialty — traditional dishes from Zacatecas. Scan QR codes on our physical menu to explore Mexico's official Zacatecas food trail.</span>
+          <span class="es-text" style="display:none">⭐ Favorito de la Casa &nbsp;·&nbsp; 🗺 Platillo Regional — platillos tradicionales de Zacatecas. Escanea los códigos QR en nuestro menú físico para explorar la Ruta Gastronómica oficial de Zacatecas.</span>
+        </div>
+
+        <!-- Tortillas announcement -->
+        <div style="background:var(--red);padding:1.25rem 1.5rem;margin-bottom:2rem;text-align:center;">
+          <p style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.1em;color:var(--cream);">
+            <span class="en-text">🌽 All tacos, breakfast items, caldos, and main course plates come with handmade corn tortillas</span>
+            <span class="es-text" style="display:none">🌽 Todos los tacos, desayunos, caldos y platos principales se sirven con tortillas de maíz hechas a mano</span>
+          </p>
+        </div>
+
+        <!-- ── PLATOS MEXICANOS ── -->
+        <div class="menu-section-head">
+          <h2 class="menu-section-title">Platos Mexicanos</h2>
+          <span class="menu-section-sub"><span class="en-text">Main Course</span><span class="es-text" style="display:none">Plato Fuerte</span></span>
+        </div>
+        <div class="menu-items">
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/asado-de-boda.png" alt="Asado de Boda">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Asado de Boda</span>
+              <span class="menu-item-price">$15.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Tender pork simmered in a rich homemade red sauce, served with rice, refried beans, and warm tortillas — a true taste of Zacatecas.</p>
+            <p class="menu-item-desc es-text" style="display:none">Carne tierna de puerco cocinada lentamente en una salsa roja casera llena de sabor, servida con arroz, frijoles refritos y tortillas calientes.</p>
+            <div><span class="menu-badge badge-regional">🗺 <span class="en-text">Regional Specialty</span><span class="es-text" style="display:none">Platillo Regional</span></span> <span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/enchiladas-zacatecanas.png" alt="Enchiladas Zacatecanas">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Enchiladas Zacatecanas</span>
+              <span class="menu-item-price">$16.49</span>
+            </div>
+            <p class="menu-item-desc en-text">Red enchiladas in homemade red sauce, filled with fresh cheese and onion, topped with crema and queso fresco. With buttered carrots and potatoes — just like back home in Zacatecas.</p>
+            <p class="menu-item-desc es-text" style="display:none">Enchiladas bañadas en salsa roja casera, queso fresco con cebolla, coronadas con crema. Acompañadas de zanahoria y papa doradas en mantequilla — tal como se sirven en Zacatecas.</p>
+            <div><span class="menu-badge badge-regional">🗺 <span class="en-text">Regional Specialty</span><span class="es-text" style="display:none">Platillo Regional</span></span></div>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/camarones-a-la-diabla.png" alt="Camarones a la Diabla">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Camarones a la Diabla</span>
+              <span class="menu-item-price">$16.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Shrimp in our rich, spicy diabla sauce. Served with lettuce, tomato, rice, beans, and tortillas.</p>
+            <p class="menu-item-desc es-text" style="display:none">Camarones bañados en nuestra salsa diabla. Servidos con lechuga, tomate, arroz, frijoles, y tortillas.</p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/coctel-de-camaron.png" alt="Coctel de Camarón">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Coctel de Camarón</span>
+              <span class="menu-item-price">$16.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Shrimp cocktail in homemade tomato broth with fresh avocado, onion, tomato, and cilantro. Served chilled with crackers.</p>
+            <p class="menu-item-desc es-text" style="display:none">Cóctel de camarón con caldo de tomate casero, aguacate fresco, tomate, cebolla y cilantro. Frío y refrescante.</p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/chilaquiles.png" alt="Chilaquiles">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Chilaquiles</span>
+              <span class="menu-item-price en-text">from $14.49</span>
+              <span class="menu-item-price es-text" style="display:none">desde $14.49</span>
+            </div>
+            <p class="menu-item-desc en-text">Chips in homemade green sauce with rice, beans, sour cream, cheese, 2 eggs, and fresh onion. <br><span style="color:var(--red);font-weight:600;">Con Huevo $14.49 · Carnitas/Pastor/Pollo $18.49 · Con Asada $19.49</span></p>
+            <p class="menu-item-desc es-text" style="display:none">Chilaquiles en salsa verde casera, arroz, frijoles, queso, crema, 2 huevos y cebolla. <br><span style="color:var(--red);font-weight:600;">Con Huevo $14.49 · Carnitas/Pastor/Pollo $18.49 · Con Asada $19.49</span></p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/plato-de-birria.png" alt="Plato de Birria">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Plato de Birria</span>
+              <span class="menu-item-price">Res $16.99 · Borrego $18.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Tender slow-cooked beef or lamb birria — rich, deep, full of authentic flavor. A family recipe passed down from our grandmother in Fresnillo, Zacatecas.</p>
+            <p class="menu-item-desc es-text" style="display:none">Birria suave y jugosa, cocinada lentamente con chiles y especias. Una receta heredada de nuestra abuela desde el rancho en Fresnillo, Zacatecas.</p>
+            <div><span class="menu-badge badge-regional">🗺 <span class="en-text">Regional Specialty</span><span class="es-text" style="display:none">Platillo Regional</span></span> <span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/mojarra.png" alt="Mojarra Frita">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Mojarra Frita</span>
+              <span class="menu-item-price">$16.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Whole fried mojarra — golden and crispy outside, tender inside. With rice, beans, guacamole, lettuce, and tomato.</p>
+            <p class="menu-item-desc es-text" style="display:none">Mojarra entera, dorada y crujiente por fuera, tierna por dentro. Con arroz, frijoles, guacamole, lechuga y tomate.</p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/plato-de-flautas.png" alt="Plato de Flautas">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Plato de Flautas</span>
+              <span class="menu-item-price">$16.49</span>
+            </div>
+            <p class="menu-item-desc en-text">Three crispy flautas — shredded chicken or beef — with rice, beans, guacamole, sour cream, lettuce, and tomato.</p>
+            <p class="menu-item-desc es-text" style="display:none">Tres flautas crujientes de pollo o carne deshebrada con arroz, frijoles, guacamole, crema, lechuga y tomate.</p>
+            <div><span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/carne-asada-deluxe.png" alt="Plato de Carne Asada">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Plato de Carne Asada</span>
+              <span class="menu-item-price en-text">With Shrimp $21.99 · W/O $17.99</span>
+              <span class="menu-item-price es-text" style="display:none">Con Camarones $21.99 · Sin $17.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Thin-cut grilled beef with guacamole, rice, beans, fajita veggies, lettuce, and tomato. Pictured with shrimp.</p>
+            <p class="menu-item-desc es-text" style="display:none">Carne asada a la plancha con guacamole, arroz, frijoles, fajitas, lechuga y tomate.</p>
+            <div><span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/plato-de-chile-rellenos.png" alt="Plato de Chile Relleno">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Plato de Chile Relleno</span>
+              <span class="menu-item-price">$16.99</span>
+            </div>
+            <p class="menu-item-desc en-text">2 cheese-stuffed poblanos in our house sauce. Regular or crispy. Served with rice, beans, lettuce, and tomato.</p>
+            <p class="menu-item-desc es-text" style="display:none">2 chiles poblanos rellenos de queso, bañados en salsa de la casa. Regular o crispy. Con arroz, frijoles, lechuga y tomate.</p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/plato-de-nopales.png" alt="Plato de Nopalitos">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Plato de Nopalitos</span>
+              <span class="menu-item-price">$15.49</span>
+            </div>
+            <p class="menu-item-desc en-text">Tender cactus and pork simmered in our rich homemade red sauce — rooted in the land and tradition of Zacatecas. With rice, refried beans, and your choice of tortillas.</p>
+            <p class="menu-item-desc es-text" style="display:none">Nopales tiernos y carne de puerco cocidos en nuestra salsa roja casera. Un platillo del corazón de Zacatecas. Con arroz, frijoles y tortillas a tu elección.</p>
+            <div><span class="menu-badge badge-regional">🗺 <span class="en-text">Regional Specialty</span><span class="es-text" style="display:none">Platillo Regional</span></span></div>
+          </div>
+
+        </div>
+
+        <!-- ── TACOS Y MÁS ── -->
+        <div class="menu-section-head">
+          <h2 class="menu-section-title">Tacos y Más</h2>
+          <span class="menu-section-sub"><span class="en-text">Tacos and More</span><span class="es-text" style="display:none">Tacos y Más</span></span>
+        </div>
+        <div class="menu-items">
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/taco-plate.png" alt="Taco Plate">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Taco Plate</span>
+              <span class="menu-item-price">$13.99–$16.49</span>
+            </div>
+            <p class="menu-item-desc en-text">Choose any 3 tacos. Served with rice, beans, lettuce, and tomato on handmade tortillas. Prices vary when combining proteins.</p>
+            <p class="menu-item-desc es-text" style="display:none">Elige 3 tacos a tu gusto. Servido con arroz, frijoles, lechuga y tomate en tortillas hechas a mano. Precios varían al combinar proteínas.</p>
+            <div><span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/tacos.png" alt="Tacos">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Tacos</span>
+              <span class="menu-item-price">$3.50–$4.50</span>
+            </div>
+            <p class="menu-item-desc en-text">Served on a handmade tortilla. Customize at our salsa cart. Al Pastor $3.50 · Asada $3.99 · Barbacoa $3.50 · Borrego $3.99 · Buche $3.50 · Carnitas $3.50 · Chicharrón $3.50 · Lengua $3.99 · Pollo $3.50 · Tripa $4.50 · 3 Quesabirria y Consomé $13.79</p>
+            <p class="menu-item-desc es-text" style="display:none">En tortilla hecha a mano. Personalízalos en nuestra barra de salsas. Al Pastor $3.50 · Asada $3.99 · Barbacoa $3.50 · Borrego $3.99 · Buche $3.50 · Carnitas $3.50 · Chicharrón $3.50 · Lengua $3.99 · Pollo $3.50 · Tripa $4.50 · 3 Quesabirria y Consomé $13.79</p>
+          </div>
+
+        </div>
+
+        <!-- ── GORDITAS, BURRITOS, QUESADILLAS, TORTAS ── -->
+        <div class="menu-section-head">
+          <h2 class="menu-section-title">Gorditas · Burritos · Quesadillas · Tortas</h2>
+          <span class="menu-section-sub"><span class="en-text">Masa & Sandwiches</span><span class="es-text" style="display:none">Masa y Tortas</span></span>
+        </div>
+        <div class="menu-items">
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/gorditas.png" alt="Gorditas">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Gorditas</span>
+              <span class="menu-item-price">$5.99–$7.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Red (fried) or white (not fried). Stuffed masa pockets with your choice of protein, cheese, and lettuce. Al Pastor $6.49 · Asada $6.99 · Asado de Boda $6.49 · Barbacoa $6.49 · Carnitas $6.49 · Chicharrón $6.49 · Lengua $6.99 · Nopalitos $6.49 · Pollo $6.49 · Rajas con Queso $5.99 · Papa $5.99 · Tripa $7.99</p>
+            <p class="menu-item-desc es-text" style="display:none">Rojas (fritas) o blancas (sin freír) con tu proteína preferida, queso y lechuga. Al Pastor $6.49 · Asada $6.99 · Asado de Boda $6.49 · Barbacoa $6.49 · Carnitas $6.49 · Chicharrón $6.49 · Lengua $6.99 · Nopalitos $6.49 · Pollo $6.49 · Rajas con Queso $5.99 · Papa $5.99 · Tripa $7.99</p>
+            <div><span class="menu-badge badge-regional">🗺 <span class="en-text">Regional Specialty</span><span class="es-text" style="display:none">Platillo Regional</span></span> <span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/smothered-burrito.png" alt="Burritos">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Burritos</span>
+              <span class="menu-item-price">$10.99–$11.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Filled with rice, beans, cheese, and your choice of protein. <span style="color:var(--red);font-weight:600;">Add green sauce smothered for $3 extra (pictured).</span> Al Pastor $10.99 · Asada $11.99 · Barbacoa $10.99 · Carnitas $10.99 · Chile Relleno $10.99 · Lengua $11.99</p>
+            <p class="menu-item-desc es-text" style="display:none">Con arroz, frijoles, queso y tu proteína. <span style="color:var(--red);font-weight:600;">Agrégale salsa verde bañada por $3 extra (como en la foto).</span> Al Pastor $10.99 · Asada $11.99 · Barbacoa $10.99 · Carnitas $10.99 · Chile Relleno $10.99 · Lengua $11.99</p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/quesadilla.png" alt="Quesadillas">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Quesadillas</span>
+              <span class="menu-item-price">$13.49–$15.49</span>
+            </div>
+            <p class="menu-item-desc en-text">Large flour tortilla quesadillas with melted cheese and your choice of protein. Served with beans, sour cream, and guacamole. Al Pastor $13.49 · Asada $13.99 · Barbacoa $13.49 · Tripa $15.49</p>
+            <p class="menu-item-desc es-text" style="display:none">Quesadillas de tortilla grande con queso derretido y tu proteína. Servidas con frijoles, crema y guacamole. Al Pastor $13.49 · Asada $13.99 · Barbacoa $13.49 · Tripa $15.49</p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/torta-cubana.png" alt="Tortas">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Tortas</span>
+              <span class="menu-item-price">$12.99–$13.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Soft sandwich roll with your choice of protein, beans, lettuce, tomato, guacamole, and cheese. Al Pastor $12.99 · Asada $13.49 · Barbacoa $12.99 · Carnitas $12.99 · Cubana $13.49 · Lengua $13.99</p>
+            <p class="menu-item-desc es-text" style="display:none">En pan suave con tu proteína, frijoles, lechuga, tomate, guacamole y queso. Al Pastor $12.99 · Asada $13.49 · Barbacoa $12.99 · Carnitas $12.99 · Cubana $13.49 · Lengua $13.99</p>
+            <div><span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+          </div>
+
+        </div>
+
+        <!-- ── CALDOS ── -->
+        <div class="menu-section-head">
+          <h2 class="menu-section-title">Caldos</h2>
+          <span class="menu-section-sub"><span class="en-text">Soups</span><span class="es-text" style="display:none">Sopas</span></span>
+        </div>
+        <div class="menu-items">
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/menudo.png" alt="Menudo">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Menudo</span>
+              <span class="menu-item-price">$15.49</span>
+            </div>
+            <p class="menu-item-desc en-text">Hearty red menudo with tender beef tripe and hominy, slow-cooked in a rich broth. With your choice of tortillas or bread — available with or without pata.</p>
+            <p class="menu-item-desc es-text" style="display:none">Menudo rojo con panza suave y granos de maíz, cocinado lentamente. Servido con tortillas o pan — disponible con o sin pata.</p>
+            <div><span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/caldo-de-res.png" alt="Caldo de Res">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Caldo de Res</span>
+              <span class="menu-item-price">$15.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Tender beef and fresh vegetables simmered in a rich homemade broth. Served with rice.</p>
+            <p class="menu-item-desc es-text" style="display:none">Carne de res tierna y verduras frescas en un caldo casero lleno de sabor. Servido con arroz.</p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/caldo-7-mares.png" alt="Caldo 7 Mares">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Caldo 7 Mares</span>
+              <span class="menu-item-price">$20.49</span>
+            </div>
+            <p class="menu-item-desc en-text">Rich seafood soup with bell peppers, shrimp, octopus, calamari, mussel meat, fish, and imitation crab.</p>
+            <p class="menu-item-desc es-text" style="display:none">Caldo de mariscos con chile morrón, camarón, pulpo, calamar, carne de mejillón, pescado y jaiba imitación.</p>
+          </div>
+
+        </div>
+
+        <!-- ── DELICIAS AMERICANAS ── -->
+        <div class="menu-section-head">
+          <h2 class="menu-section-title">Delicias Americanas</h2>
+          <span class="menu-section-sub"><span class="en-text">American Delights</span><span class="es-text" style="display:none">Delicias Americanas</span></span>
+        </div>
+        <div class="menu-items">
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/wings.png" alt="Hot Wings">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Hot Wings</span>
+            </div>
+            <p class="menu-item-desc" style="color:var(--red);font-weight:600;margin-bottom:0.5rem;">8pc $11.99 · 12pc $15.49 · 24pc $29.49 · 50pc $53.99</p>
+            <p class="menu-item-desc en-text">Crispy wings in classic Hot, BBQ, or Mango Habanero. Served with golden fries and Ranch dressing.</p>
+            <p class="menu-item-desc es-text" style="display:none">Alitas crujientes en salsa Hot clásica, BBQ o Mango Habanero. Con papas fritas y aderezo Ranch.</p>
+          </div>
+
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/carne-asada-fries.png" alt="Carne Asada Fries">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Carne Asada Fries</span>
+              <span class="menu-item-price">$14.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Crispy golden fries loaded with carne asada, carnitas, or pastor, green chili, fresh guacamole, and sour cream.</p>
+            <p class="menu-item-desc es-text" style="display:none">Papas fritas con carne asada, carnitas o pastor, chile verde, guacamole y crema.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Bacon Cheeseburger</span>
+              <span class="menu-item-price">$11.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Juicy burger with melted cheese and bacon, served with lettuce and tomato on the side so you can build it your way. Comes with golden french fries.</p>
+            <p class="menu-item-desc es-text" style="display:none">Hamburguesa jugosa con queso derretido y tocino, servida con lechuga y tomate al lado para que la prepares a tu gusto. Con papas fritas doraditas.</p>
+          </div>
+
+        </div>
+
+        <!-- ── DESAYUNOS ── -->
+        <div class="menu-section-head">
+          <h2 class="menu-section-title">Desayunos</h2>
+          <span class="menu-section-sub"><span class="en-text">Breakfast</span><span class="es-text" style="display:none">Desayuno</span></span>
+        </div>
+
+        <!-- Huevos al Gusto group -->
+        <div style="border:4px solid var(--cantera);padding:1.5rem;margin-bottom:1.5rem;">
+          <div class="menu-items" style="margin-bottom:0;">
+
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Huevos al Gusto</span>
+                <span class="menu-item-price">$12.49</span>
+              </div>
+              <p class="menu-item-desc en-text">Eggs prepared your way: a la Mexicana, ranchero style, or scrambled with chorizo, ham, or bacon. With rice, beans, lettuce, tomato, and tortillas.</p>
+              <p class="menu-item-desc es-text" style="display:none">Huevos a tu estilo: a la Mexicana, rancheros o revueltos con chorizo, jamón o tocino. Con arroz, frijoles refritos, lechuga, tomate y tortillas.</p>
+              <div><span class="menu-badge badge-favorite">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorito de la Casa</span></span></div>
+            </div>
+
+            <div class="menu-item">
+              <img class="menu-item-img" src="food_pics/huevos-a-la-mexicana.png" alt="Huevos a la Mexicana">
+              <div class="menu-item-header">
+                <span class="menu-item-name">A la Mexicana</span>
+                <span class="menu-item-price en-text" style="color:var(--cantera);">style option</span>
+                <span class="menu-item-price es-text" style="display:none;color:var(--cantera);">estilo</span>
+              </div>
+              <p class="menu-item-desc en-text">Scrambled with onion, jalapeño, and tomato — the classic Mexican style.</p>
+              <p class="menu-item-desc es-text" style="display:none">Revueltos con cebolla, jalapeño y tomate — el estilo clásico a la mexicana.</p>
+            </div>
+
+            <div class="menu-item">
+              <img class="menu-item-img" src="food_pics/huevos-rancheros.png" alt="Huevos Rancheros">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Rancheros</span>
+                <span class="menu-item-price en-text" style="color:var(--cantera);">style option</span>
+                <span class="menu-item-price es-text" style="display:none;color:var(--cantera);">estilo</span>
+              </div>
+              <p class="menu-item-desc en-text">On a tostada, smothered in homemade green chile.</p>
+              <p class="menu-item-desc es-text" style="display:none">Sobre tostada, bañados en chile verde casero.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Desayuno Deluxe solo -->
+        <div class="menu-items">
+          <div class="menu-item">
+            <img class="menu-item-img" src="food_pics/desayuno-deluxe.png" alt="Desayuno Deluxe">
+            <div class="menu-item-header">
+              <span class="menu-item-name">Desayuno Deluxe</span>
+              <span class="menu-item-price">$13.99</span>
+            </div>
+            <p class="menu-item-desc en-text">Eggs your way with ham, bacon, hash brown, rice, and refried beans. With your choice of tortillas. <span style="color:var(--red);font-weight:600;">Add 2 pancakes for $3.69.</span></p>
+            <p class="menu-item-desc es-text" style="display:none">Huevos al gusto con jamón, tocino, hash brown, arroz y frijoles. Con tortillas a tu elección. <span style="color:var(--red);font-weight:600;">Añade 2 pancakes por $3.69.</span></p>
+          </div>
+        </div>
+
+        <!-- ── BEBIDAS ── -->
+        <div class="menu-section-head">
+          <h2 class="menu-section-title">Bebidas</h2>
+          <span class="menu-section-sub"><span class="en-text">Beverages</span><span class="es-text" style="display:none">Bebidas</span></span>
+        </div>
+        <div style="background:white; border:1px solid var(--cream-deeper); padding:1.5rem 2rem; margin-bottom:3rem; display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:1.5rem;">
+          <div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px"><span class="en-text">Fountain · Med $3.99</span><span class="es-text" style="display:none">Fuente · Med $3.99</span></span>
+            <ul style="font-size:13px;color:var(--text-mid);line-height:2;list-style:none;padding:0;">
+              <li>Dr Pepper</li>
+              <li>Crush</li>
+              <li>Pepsi</li>
+              <li>Diet Pepsi</li>
+              <li>Manzanita Sol</li>
+            </ul>
+          </div>
+          <div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px">Aguas Frescas · Med $5.49 · Lg $5.99</span>
+            <ul style="font-size:13px;color:var(--text-mid);line-height:2;list-style:none;padding:0;">
+              <li><strong>Horchata</strong> <span style="color:var(--cantera);font-size:11px;font-weight:700;">⭐ <span class="en-text">House Favorite</span><span class="es-text" style="display:none">Favorita de la Casa</span></span></li>
+              <li>Mango</li>
+              <li>Jamaica</li>
+              <li>Piña</li>
+            </ul>
+            <span style="font-size:11px;color:var(--text-light);font-style:italic;display:block;margin-top:4px;">
+              <span class="en-text">Made fresh with real ingredients — not powdered mix.</span>
+              <span class="es-text" style="display:none">Preparadas con ingredientes frescos y naturales — no son de polvo.</span>
+            </span>
+            <span style="font-size:12px;color:var(--red);font-weight:600;display:block;margin-top:4px;">
+              <span class="en-text">No free refills</span>
+              <span class="es-text" style="display:none">Sin refills gratis</span>
+            </span>
+          </div>
+          <div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px">Malteadas · $4.99</span>
+            <ul style="font-size:13px;color:var(--text-mid);line-height:2;list-style:none;padding:0;">
+              <li>Fresa</li>
+              <li>Vainilla</li>
+              <li>Chocolate</li>
+            </ul>
+          </div>
+          <div>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px"><span class="en-text">Other</span><span class="es-text" style="display:none">Otros</span></span>
+            <ul style="font-size:13px;color:var(--text-mid);line-height:2;list-style:none;padding:0;">
+              <li>Coca Mexicana $4.99</li>
+              <li><span class="en-text">Bottled Soda</span><span class="es-text" style="display:none">Refresco Embotellado</span> $3.49</li>
+              <li><span class="en-text">Bottled Water</span><span class="es-text" style="display:none">Agua de Botella</span> $1.50</li>
+              <li><span class="en-text">Bottled Tea</span><span class="es-text" style="display:none">Té de Botella</span> $3.49</li>
+              <li>Café $3.25</li>
+              <li>Coca lata $1.85</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ── ACOMPAÑANTES ── -->
+        <div class="menu-section-head">
+          <h2 class="menu-section-title">Acompañantes</h2>
+          <span class="menu-section-sub"><span class="en-text">Sides</span><span class="es-text" style="display:none">Extras</span></span>
+        </div>
+        <div style="background:white; border:1px solid var(--cream-deeper); padding:1.5rem 2rem; margin-bottom:3rem; display:flex; flex-wrap:wrap; gap:0.75rem 2rem;">
+          <span style="font-size:13px;color:var(--text-mid)">1 <span class="en-text">Egg</span><span class="es-text" style="display:none">Huevo</span> $1.50</span>
+          <span style="font-size:13px;color:var(--text-mid)"><span class="en-text">Rice</span><span class="es-text" style="display:none">Arroz</span> $2.50</span>
+          <span style="font-size:13px;color:var(--text-mid)">Chili Smother $2.49</span>
+          <span style="font-size:13px;color:var(--text-mid)">Chips $1.99</span>
+          <span style="font-size:13px;color:var(--text-mid)"><span class="en-text">Sour Cream</span><span class="es-text" style="display:none">Crema</span> $1.89</span>
+          <span style="font-size:13px;color:var(--text-mid)"><span class="en-text">Beans</span><span class="es-text" style="display:none">Frijoles</span> $2.50</span>
+          <span style="font-size:13px;color:var(--text-mid)">Guacamole $3.00</span>
+          <span style="font-size:13px;color:var(--text-mid)"><span class="en-text">Bread</span><span class="es-text" style="display:none">Pan</span> $2.09</span>
+          <span style="font-size:13px;color:var(--text-mid)">Pancakes $3.69</span>
+          <span style="font-size:13px;color:var(--text-mid)"><span class="en-text">French Fries</span><span class="es-text" style="display:none">Papas Fritas</span> $4.00</span>
+          <span style="font-size:13px;color:var(--text-mid)">Pata de Res $3.69</span>
+          <span style="font-size:13px;color:var(--text-mid)"><span class="en-text">Cheese</span><span class="es-text" style="display:none">Queso</span> $2.69</span>
+          <span style="font-size:13px;color:var(--text-mid)">Ranch $1.89</span>
+          <span style="font-size:13px;color:var(--text-mid)"><span class="en-text">Side of Protein</span><span class="es-text" style="display:none">Side de Carne</span> $6.29</span>
+          <span style="font-size:13px;color:var(--text-mid)">Tortillas $2.09</span>
+        </div>
+
+        <!-- Download CTA -->
+        <div style="background:var(--navy);padding:2rem;text-align:center;margin-bottom:2rem;">
+          <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--cream);margin-bottom:1rem;">
+            <span class="en-text">Want the full designed menu?</span>
+            <span class="es-text" style="display:none">¿Quieres ver el menú completo diseñado?</span>
+          </p>
+          <a href="watermark_labufa_menu_v4-1.pdf" target="_blank" class="btn-outline">
+            <span class="en-text">⬇ Download Full Menu PDF</span>
+            <span class="es-text" style="display:none">⬇ Descargar Menú Completo PDF</span>
+          </a>
+        </div>
+
+        <p style="font-size:12px; color:var(--text-light); font-style:italic;">
+          <span class="en-text">⚠ These items may be raw or undercooked. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness, especially if you have certain medical conditions.</span>
+          <span class="es-text" style="display:none">⚠ Estos artículos pueden estar crudos o poco cocidos. Consumir carnes, aves, mariscos, moluscos o huevos crudos o poco cocidos puede aumentar su riesgo de enfermedades transmitidas por alimentos.</span>
+        </p>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       BLOG PAGE
+  ══════════════════════════════════════ -->
+  <div id="page-blog" class="page">
+    <div class="menu-hero">
+      <p class="section-eyebrow" style="color:var(--gold)">Entre Dos Tierras</p>
+      <h1 class="menu-hero-title">
+        <span class="en-text">Stories, Culture & Flavor</span>
+        <span class="es-text" style="display:none">Historias, Cultura y Sabor</span>
+      </h1>
+      <p class="menu-hero-sub">
+        <span class="en-text">Exploring Mexico one dish at a time</span>
+        <span class="es-text" style="display:none">Explorando México un platillo a la vez</span>
+      </p>
+    </div>
+
+    <section class="section">
+      <div class="section-inner">
+        <span class="section-eyebrow">
+          <span class="en-text">Latest Posts</span>
+          <span class="es-text" style="display:none">Últimas Publicaciones</span>
+        </span>
+        <h2 class="section-title" style="margin-bottom:2.5rem">
+          <span class="en-text">From the Kitchen Table</span>
+          <span class="es-text" style="display:none">Desde la Mesa de la Cocina</span>
+        </h2>
+
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div class="blog-card">
+            <div class="blog-card-icon">🌶️</div>
+            <div>
+              <p class="blog-card-eyebrow">
+                <span class="en-text">Mexican History · Puebla</span>
+                <span class="es-text" style="display:none">Historia Mexicana · Puebla</span>
+              </p>
+              <h3 class="blog-card-title">
+                <span class="en-text">Chile Relleno: 500 Years of History on a Plate</span>
+                <span class="es-text" style="display:none">Chile Relleno: 500 Años de Historia en un Plato</span>
+              </h3>
+              <p class="blog-card-body">
+                <span class="en-text">Before Spain arrived, the Aztecs were already stuffing chiles. What you're eating today is a dish that survived a conquest, was cooked by nuns for an emperor, and somehow ended up on a plate in Westminster, Colorado.</span>
+                <span class="es-text" style="display:none">Antes de que llegaran los españoles, los aztecas ya rellenaban chiles. Lo que comes hoy es un platillo que sobrevivió una conquista, fue cocinado por monjas para un emperador, y de alguna manera terminó en un plato aquí en Westminster, Colorado.</span>
+              </p>
+              <a class="btn-primary" href="https://entredostierras.netlify.app" target="_blank">
+                <span class="en-text">Read on Entre Dos Tierras →</span>
+                <span class="es-text" style="display:none">Leer en Entre Dos Tierras →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-card-icon">🥩</div>
+            <div>
+              <p class="blog-card-eyebrow">
+                <span class="en-text">Zacatecas · Regional Cuisine</span>
+                <span class="es-text" style="display:none">Zacatecas · Cocina Regional</span>
+              </p>
+              <h3 class="blog-card-title">
+                <span class="en-text">Asado de Boda: The Dish That Defines Zacatecas</span>
+                <span class="es-text" style="display:none">Asado de Boda: El Platillo que Define a Zacatecas</span>
+              </h3>
+              <p class="blog-card-body">
+                <span class="en-text">It's the dish served at every wedding, every celebration, every family gathering in Zacatecas. This is the story of how it became our mother's most treasured recipe — and ours.</span>
+                <span class="es-text" style="display:none">Es el platillo que se sirve en cada boda, cada celebración, cada reunión familiar en Zacatecas. Esta es la historia de cómo se convirtió en la receta más preciada de nuestra madre — y de toda la familia.</span>
+              </p>
+              <a class="btn-primary" href="https://entredostierras.netlify.app" target="_blank">
+                <span class="en-text">Read on Entre Dos Tierras →</span>
+                <span class="es-text" style="display:none">Leer en Entre Dos Tierras →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:3rem; padding:2rem; background:var(--navy); text-align:center;">
+          <p style="font-family:'Barlow Condensed',sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Entre Dos Tierras</p>
+          <p style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--cream); margin-bottom:1rem;">
+            <span class="en-text">Our full blog lives here</span>
+            <span class="es-text" style="display:none">Nuestro blog completo vive aquí</span>
+          </p>
+          <a class="btn-outline" href="https://entredostierras.netlify.app" target="_blank">
+            <span class="en-text">Visit Entre Dos Tierras →</span>
+            <span class="es-text" style="display:none">Visitar Entre Dos Tierras →</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       CONTACT PAGE
+  ══════════════════════════════════════ -->
+  <div id="page-contact" class="page">
+    <div class="menu-hero">
+      <p class="section-eyebrow" style="color:var(--gold)">
+        <span class="en-text">Westminster, Colorado</span>
+        <span class="es-text" style="display:none">Westminster, Colorado</span>
+      </p>
+      <h1 class="menu-hero-title">
+        <span class="en-text">Find Us</span>
+        <span class="es-text" style="display:none">Encuéntranos</span>
+      </h1>
+      <p class="menu-hero-sub">
+        <span class="en-text">Come hungry. Leave knowing a little more about Mexico.</span>
+        <span class="es-text" style="display:none">Llega con hambre. Sal sabiendo un poco más sobre México.</span>
+      </p>
+    </div>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="contact-grid">
+          <div>
+            <div class="info-block">
+              <span class="info-label"><span class="en-text">Address</span><span class="es-text" style="display:none">Dirección</span></span>
+              <div class="info-value">7124 Federal Blvd, Suite 700<br>Westminster, CO 80030</div>
+            </div>
+            <div class="info-block">
+              <span class="info-label"><span class="en-text">Hours</span><span class="es-text" style="display:none">Horario</span></span>
+              <div class="info-value" style="font-size:0.95rem;line-height:1.8;">
+                Mon · Tue · Wed · Thu<span style="float:right;padding-left:1rem;">9AM – 9PM</span><br>
+                Friday<span style="float:right;padding-left:1rem;">9AM – 10PM</span><br>
+                Saturday · Sunday<span style="float:right;padding-left:1rem;">8AM – 10PM</span>
+              </div>
+            </div>
+            <div class="info-block">
+              <span class="info-label"><span class="en-text">Order Online</span><span class="es-text" style="display:none">Ordenar en Línea</span></span>
+              <div class="info-value">
+                <a href="https://www.doordash.com" target="_blank" class="btn-primary" style="font-size:12px; padding:10px 24px; display:inline-block;">DoorDash</a>
+              </div>
+            </div>
+            <div class="info-block">
+              <span class="info-label"><span class="en-text">Follow Us</span><span class="es-text" style="display:none">Síguenos</span></span>
+              <div class="social-links">
+                <a class="social-link" href="https://instagram.com/labufadenver" target="_blank">Instagram</a>
+                <a class="social-link" href="https://tiktok.com/@labufadenver" target="_blank">TikTok</a>
+                <a class="social-link" href="https://facebook.com/labufadenver" target="_blank">Facebook</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <iframe
+              class="map-embed"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3067.1!2d-105.0123!3d39.8521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s7124+Federal+Blvd+Westminster+CO!5e0!3m2!1sen!2sus!4v1"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <p style="font-size:12px; color:var(--text-light); margin-top:0.75rem; font-style:italic;">
+              <span class="en-text">Suite 700 · Ample parking available</span>
+              <span class="es-text" style="display:none">Suite 700 · Estacionamiento disponible</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       EXPLORE PAGE
+  ══════════════════════════════════════ -->
+  <div id="page-explore" class="page">
+
+    <div class="menu-hero">
+      <p class="section-eyebrow" style="color:var(--gold)">
+        <span class="en-text">State Series · Sticker Program</span>
+        <span class="es-text" style="display:none">Serie de Estados · Programa de Stickers</span>
+      </p>
+      <h1 class="menu-hero-title">
+        <span class="en-text">Explore Mexico & Beyond</span>
+        <span class="es-text" style="display:none">Explora México y Más</span>
+      </h1>
+      <p class="menu-hero-sub">
+        <span class="en-text">Every dish has a home. Every state has a story. Collect them all.</span>
+        <span class="es-text" style="display:none">Cada platillo tiene un origen. Cada estado tiene una historia. Colecciónalos todos.</span>
+      </p>
+    </div>
+
+    <section class="section">
+      <div class="section-inner">
+
+        <div style="background:var(--navy);padding:2.5rem;margin-bottom:3rem;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-20px;right:-20px;font-size:120px;opacity:0.06;line-height:1;">🦅</div>
+          <span class="section-eyebrow" style="color:var(--cantera);">
+            <span class="en-text">🗺 Coming Soon</span>
+            <span class="es-text" style="display:none">🗺 Próximamente</span>
+          </span>
+          <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--cream);margin-bottom:0.5rem;">
+            Zacatecas, México
+          </h2>
+          <p style="font-family:'Libre Baskerville',serif;font-style:italic;color:rgba(245,237,216,0.7);margin-bottom:1.5rem;font-size:0.95rem;">
+            <span class="en-text">The silver city. The land of norteño music, mezcal, and the food that built our family. Our first state feature is coming — stay tuned!</span>
+            <span class="es-text" style="display:none">La ciudad de la plata. La tierra de la música norteña, el mezcal y la comida que construyó nuestra familia. Nuestro primer estado llega pronto — ¡estén al pendiente!</span>
+          </p>
+          <div style="display:inline-block;background:var(--cantera);padding:10px 24px;">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream);">
+              <span class="en-text">🎟 Sticker Drop Coming Soon</span>
+              <span class="es-text" style="display:none">🎟 Sticker Próximamente</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Sticker Program Explainer -->
+        <span class="section-eyebrow">
+          <span class="en-text">How It Works</span>
+          <span class="es-text" style="display:none">Cómo Funciona</span>
+        </span>
+        <h2 class="section-title" style="margin-bottom:2rem;">
+          <span class="en-text">Collect. Scan. Win.</span>
+          <span class="es-text" style="display:none">Colecciona. Escanea. Gana.</span>
+        </h2>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-bottom:3rem;">
+          <div style="background:white;border:1px solid var(--cream-deeper);padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🎟️</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">
+              <span class="en-text">Step 1</span><span class="es-text" style="display:none">Paso 1</span>
+            </div>
+            <p style="font-size:14px;color:var(--text-mid);line-height:1.6;">
+              <span class="en-text">Get your limited-edition numbered sticker — available for a limited time only during each state feature.</span>
+              <span class="es-text" style="display:none">Consigue tu sticker numerado de edición limitada — disponible por tiempo limitado durante cada estado.</span>
+            </p>
+          </div>
+          <div style="background:white;border:1px solid var(--cream-deeper);padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">📱</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">
+              <span class="en-text">Step 2</span><span class="es-text" style="display:none">Paso 2</span>
+            </div>
+            <p style="font-size:14px;color:var(--text-mid);line-height:1.6;">
+              <span class="en-text">Scan the QR code on your sticker on reveal day to see if you're the winner!</span>
+              <span class="es-text" style="display:none">¡Escanea el código QR de tu sticker el día de revelación para ver si eres el ganador!</span>
+            </p>
+          </div>
+          <div style="background:white;border:1px solid var(--cream-deeper);padding:1.5rem;">
+            <div style="font-size:2rem;margin-bottom:0.75rem;">🏆</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">
+              <span class="en-text">Step 3</span><span class="es-text" style="display:none">Paso 3</span>
+            </div>
+            <p style="font-size:14px;color:var(--text-mid);line-height:1.6;">
+              <span class="en-text">Win a prize! 👀 One winner per state cycle. Details coming soon...</span>
+              <span class="es-text" style="display:none">¡Gana un premio! 👀 Un ganador por ciclo. Detalles próximamente...</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Winner Reveal Placeholder -->
+        <div style="background:var(--cantera);padding:2rem;text-align:center;margin-bottom:3rem;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,237,216,0.7);display:block;margin-bottom:0.5rem;">
+            <span class="en-text">Current Winner</span><span class="es-text" style="display:none">Ganador Actual</span>
+          </span>
+          <p style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--cream);margin-bottom:0.5rem;">
+            <span class="en-text">Reveal coming soon — stay tuned!</span>
+            <span class="es-text" style="display:none">¡Revelación próximamente — estén al pendiente!</span>
+          </p>
+          <p style="font-size:13px;color:rgba(245,237,216,0.7);">
+            <span class="en-text">Follow us @labufadenver for the announcement</span>
+            <span class="es-text" style="display:none">Síguenos @labufadenver para el anuncio</span>
+          </p>
+        </div>
+
+        <!-- State Tracks -->
+        <span class="section-eyebrow">
+          <span class="en-text">The Journey So Far</span>
+          <span class="es-text" style="display:none">El Viaje Hasta Ahora</span>
+        </span>
+        <h2 class="section-title" style="margin-bottom:1.5rem;">
+          <span class="en-text">Mexican States Track</span>
+          <span class="es-text" style="display:none">Track de Estados Mexicanos</span>
+        </h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:3rem;">
+          <span style="background:var(--cantera);color:var(--cream);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.1em;padding:8px 16px;">🎟 Zacatecas <span style="color:rgba(245,237,216,0.7);font-weight:400;">· Coming Soon</span></span>
+          <span style="background:var(--cream-dark);color:var(--text-light);font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:0.1em;padding:8px 16px;border:1px solid var(--cream-deeper);">Chihuahua <span style="font-size:10px;">· Coming Next</span></span>
+          <span style="background:var(--cream-dark);color:var(--text-light);font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:0.1em;padding:8px 16px;border:1px dashed var(--cream-deeper);opacity:0.5;">
+            <span class="en-text">More states coming...</span><span class="es-text" style="display:none">Más estados próximamente...</span>
+          </span>
+        </div>
+
+        <h2 class="section-title" style="margin-bottom:1.5rem;">
+          <span class="en-text">US States Track</span>
+          <span class="es-text" style="display:none">Track de Estados Americanos</span>
+        </h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:2rem;">
+          <span style="background:var(--cream-dark);color:var(--text-light);font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:0.1em;padding:8px 16px;border:1px solid var(--cream-deeper);">Colorado <span style="font-size:10px;">· Coming Soon</span></span>
+          <span style="background:var(--cream-dark);color:var(--text-light);font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:0.1em;padding:8px 16px;border:1px solid var(--cream-deeper);">California <span style="font-size:10px;">· Coming Soon</span></span>
+          <span style="background:var(--cream-dark);color:var(--text-light);font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:0.1em;padding:8px 16px;border:1px dashed var(--cream-deeper);opacity:0.5;">
+            <span class="en-text">50 states total...</span><span class="es-text" style="display:none">50 estados en total...</span>
+          </span>
+        </div>
+
+        <!-- Follow CTA -->
+        <div style="background:var(--navy);padding:2rem;text-align:center;">
+          <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--cream);margin-bottom:1rem;">
+            <span class="en-text">Don't miss the next drop — follow us!</span>
+            <span class="es-text" style="display:none">¡No te pierdas el próximo lanzamiento — síguenos!</span>
+          </p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a class="btn-outline" href="https://instagram.com/labufadenver" target="_blank">Instagram</a>
+            <a class="btn-outline" href="https://tiktok.com/@labufadenver" target="_blank">TikTok</a>
+            <a class="btn-outline" href="https://facebook.com/labufadenver" target="_blank">Facebook</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">La Bufa</div>
+        <div class="footer-route">DEN → MEX · Gate D303</div>
+      </div>
+      <div class="footer-links">
+        <a onclick="showPage('home')"><span class="en-text">Home</span><span class="es-text" style="display:none">Inicio</span></a>
+        <a onclick="showPage('menu')"><span class="en-text">Menu</span><span class="es-text" style="display:none">Menú</span></a>
+        <a onclick="showPage('blog')">Blog</a>
+        <a onclick="showPage('explore')"><span class="en-text">Explore</span><span class="es-text" style="display:none">Explora</span></a>
+        <a onclick="showPage('contact')"><span class="en-text">Find Us</span><span class="es-text" style="display:none">Encuéntranos</span></a>
+        <a href="https://entredostierras.netlify.app" target="_blank">Entre Dos Tierras</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 La Bufa Mexican Restaurant<br>
+        <span style="color:rgba(245,237,216,0.25);">Westminster, CO · @labufadenver</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── PAGE NAVIGATION ──
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── LANGUAGE TOGGLE ──
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.en-text').forEach(el => {
+        el.style.display = lang === 'en' ? '' : 'none';
+      });
+      document.querySelectorAll('.es-text').forEach(el => {
+        el.style.display = lang === 'es' ? '' : 'none';
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.textContent.trim() === lang.toUpperCase()) {
+          btn.classList.add('active');
+        }
+      });
+      document.documentElement.lang = lang;
+    }
+
+    // ── MOBILE MENU ──
+    function toggleMobile() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+
+    // Close mobile menu on outside click
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('mobile-menu');
+      const nav = document.querySelector('nav');
+      if (menu.classList.contains('open') && !nav.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
