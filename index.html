@@ -228,8 +228,9 @@
     /* ── HERO ── */
     .hero {
       position: relative;
-      height: 92vh;
+      height: 100vh;
       min-height: 600px;
+      max-height: 900px;
       overflow: hidden;
     }
 
@@ -237,7 +238,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 30%;
+      object-position: center 40%;
     }
 
     .hero-overlay {
@@ -678,13 +679,12 @@
     }
     .menu-item-img {
       width: 100%;
-      height: 260px;
-      object-fit: contain;
+      height: 320px;
+      object-fit: cover;
       object-position: center;
       background: var(--cream-dark);
       margin-bottom: 1rem;
       display: block;
-      padding: 1rem;
     }
     .menu-item-header {
       display: flex;
@@ -885,8 +885,8 @@
       .hamburger { display: flex; }
       nav { position: relative; }
 
-      .hero { height: 70vh; min-height: 500px; }
-      .hero-img { object-position: center 25%; }
+      .hero { height: 60vh; min-height: 400px; max-height: 600px; }
+      .hero-img { object-position: center 35%; }
       .hero-content { padding: 2rem 1.5rem 3rem; }
 
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -933,7 +933,7 @@
           <button class="lang-btn active" onclick="setLang('en')">EN</button>
           <button class="lang-btn" onclick="setLang('es')">ES</button>
         </div>
-        <a class="order-btn" href="https://www.doordash.com" target="_blank">
+        <a class="order-btn" href="https://www.doordash.com/store/la-bufa-mexican-restaurant-westminster-38933667/89595746/?event_type=autocomplete&pickup=false" target="_blank">
           <span class="en-text">Order Online</span>
           <span class="es-text" style="display:none">Ordenar</span>
         </a>
@@ -954,7 +954,7 @@
         <button class="lang-btn active" onclick="setLang('en')">EN</button>
         <button class="lang-btn" onclick="setLang('es')">ES</button>
       </div>
-      <a class="order-btn" href="https://www.doordash.com" target="_blank">
+      <a class="order-btn" href="https://www.doordash.com/store/la-bufa-mexican-restaurant-westminster-38933667/89595746/?event_type=autocomplete&pickup=false" target="_blank">
         <span class="en-text">Order Online</span>
         <span class="es-text" style="display:none">Ordenar</span>
       </a>
@@ -989,7 +989,7 @@
             <span class="en-text">View Menu</span>
             <span class="es-text" style="display:none">Ver Menú</span>
           </a>
-          <a class="btn-outline" href="https://www.doordash.com" target="_blank">
+          <a class="btn-outline" href="https://www.doordash.com/store/la-bufa-mexican-restaurant-westminster-38933667/89595746/?event_type=autocomplete&pickup=false" target="_blank">
             <span class="en-text">Order on DoorDash</span>
             <span class="es-text" style="display:none">Pedir por DoorDash</span>
           </a>
@@ -1227,7 +1227,7 @@
         <div class="menu-items">
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/asado-de-boda.png" alt="Asado de Boda">
+            <img class="menu-item-img" src="food_pics/5_asado-de-boda.jpg" alt="Asado de Boda">
             <div class="menu-item-header">
               <span class="menu-item-name">Asado de Boda</span>
               <span class="menu-item-price">$15.99</span>
@@ -1238,7 +1238,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/enchiladas-zacatecanas.png" alt="Enchiladas Zacatecanas">
+            <img class="menu-item-img" src="food_pics/4_enchiladas-zac.jpg" alt="Enchiladas Zacatecanas">
             <div class="menu-item-header">
               <span class="menu-item-name">Enchiladas Zacatecanas</span>
               <span class="menu-item-price">$16.49</span>
@@ -1249,7 +1249,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/camarones-a-la-diabla.png" alt="Camarones a la Diabla">
+            <img class="menu-item-img" src="food_pics/8_camarones-a-la-diabla.jpg" alt="Camarones a la Diabla">
             <div class="menu-item-header">
               <span class="menu-item-name">Camarones a la Diabla</span>
               <span class="menu-item-price">$16.99</span>
@@ -1259,7 +1259,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/coctel-de-camaron.png" alt="Coctel de Camarón">
+            <img class="menu-item-img" src="food_pics/18_coctel-de-camaron.jpg" alt="Coctel de Camarón">
             <div class="menu-item-header">
               <span class="menu-item-name">Coctel de Camarón</span>
               <span class="menu-item-price">$16.99</span>
@@ -1269,7 +1269,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/chilaquiles.png" alt="Chilaquiles">
+            <img class="menu-item-img" src="food_pics/19_chilaquiles.jpg" alt="Chilaquiles">
             <div class="menu-item-header">
               <span class="menu-item-name">Chilaquiles</span>
               <span class="menu-item-price en-text">from $14.49</span>
@@ -1280,7 +1280,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/plato-de-birria.png" alt="Plato de Birria">
+            <img class="menu-item-img" src="food_pics/26_plato-de-birria.jpg" alt="Plato de Birria">
             <div class="menu-item-header">
               <span class="menu-item-name">Plato de Birria</span>
               <span class="menu-item-price">Res $16.99 · Borrego $18.99</span>
@@ -1291,7 +1291,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/mojarra.png" alt="Mojarra Frita">
+            <img class="menu-item-img" src="food_pics/20_mojarra.jpg" alt="Mojarra Frita">
             <div class="menu-item-header">
               <span class="menu-item-name">Mojarra Frita</span>
               <span class="menu-item-price">$16.99</span>
@@ -1301,7 +1301,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/plato-de-flautas.png" alt="Plato de Flautas">
+            <img class="menu-item-img" src="food_pics/7_flautas.jpg" alt="Plato de Flautas">
             <div class="menu-item-header">
               <span class="menu-item-name">Plato de Flautas</span>
               <span class="menu-item-price">$16.49</span>
@@ -1312,7 +1312,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/carne-asada-deluxe.png" alt="Plato de Carne Asada">
+            <img class="menu-item-img" src="food_pics/6_carne-asada-deluxe.jpg" alt="Plato de Carne Asada">
             <div class="menu-item-header">
               <span class="menu-item-name">Plato de Carne Asada</span>
               <span class="menu-item-price en-text">With Shrimp $21.99 · W/O $17.99</span>
@@ -1324,7 +1324,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/plato-de-chile-rellenos.png" alt="Plato de Chile Relleno">
+            <img class="menu-item-img" src="food_pics/9_chiles-rellenos.jpg" alt="Plato de Chile Relleno">
             <div class="menu-item-header">
               <span class="menu-item-name">Plato de Chile Relleno</span>
               <span class="menu-item-price">$16.99</span>
@@ -1334,7 +1334,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/plato-de-nopales.png" alt="Plato de Nopalitos">
+            <img class="menu-item-img" src="food_pics/22_nopalitos.jpg" alt="Plato de Nopalitos">
             <div class="menu-item-header">
               <span class="menu-item-name">Plato de Nopalitos</span>
               <span class="menu-item-price">$15.49</span>
@@ -1354,7 +1354,7 @@
         <div class="menu-items">
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/taco-plate.png" alt="Taco Plate">
+            <img class="menu-item-img" src="food_pics/1_taco-plate.jpg" alt="Taco Plate">
             <div class="menu-item-header">
               <span class="menu-item-name">Taco Plate</span>
               <span class="menu-item-price">$13.99–$16.49</span>
@@ -1365,7 +1365,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/tacos.png" alt="Tacos">
+            <img class="menu-item-img" src="food_pics/16_tacos.jpg" alt="Tacos">
             <div class="menu-item-header">
               <span class="menu-item-name">Tacos</span>
               <span class="menu-item-price">$3.50–$4.50</span>
@@ -1384,7 +1384,7 @@
         <div class="menu-items">
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/gorditas.png" alt="Gorditas">
+            <img class="menu-item-img" src="food_pics/13_gorditas.jpg" alt="Gorditas">
             <div class="menu-item-header">
               <span class="menu-item-name">Gorditas</span>
               <span class="menu-item-price">$5.99–$7.99</span>
@@ -1395,7 +1395,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/smothered-burrito.png" alt="Burritos">
+            <img class="menu-item-img" src="food_pics/24_burrito.jpg" alt="Burritos">
             <div class="menu-item-header">
               <span class="menu-item-name">Burritos</span>
               <span class="menu-item-price">$10.99–$11.99</span>
@@ -1405,7 +1405,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/quesadilla.png" alt="Quesadillas">
+            <img class="menu-item-img" src="food_pics/27_quesadilla.jpg" alt="Quesadillas">
             <div class="menu-item-header">
               <span class="menu-item-name">Quesadillas</span>
               <span class="menu-item-price">$13.49–$15.49</span>
@@ -1415,7 +1415,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/torta-cubana.png" alt="Tortas">
+            <img class="menu-item-img" src="food_pics/10_torta-cubana.jpg" alt="Tortas">
             <div class="menu-item-header">
               <span class="menu-item-name">Tortas</span>
               <span class="menu-item-price">$12.99–$13.99</span>
@@ -1435,7 +1435,7 @@
         <div class="menu-items">
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/menudo.png" alt="Menudo">
+            <img class="menu-item-img" src="food_pics/17_menudo.jpg" alt="Menudo">
             <div class="menu-item-header">
               <span class="menu-item-name">Menudo</span>
               <span class="menu-item-price">$15.49</span>
@@ -1446,7 +1446,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/caldo-de-res.png" alt="Caldo de Res">
+            <img class="menu-item-img" src="food_pics/25_caldo-de-res.jpg" alt="Caldo de Res">
             <div class="menu-item-header">
               <span class="menu-item-name">Caldo de Res</span>
               <span class="menu-item-price">$15.99</span>
@@ -1456,7 +1456,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/caldo-7-mares.png" alt="Caldo 7 Mares">
+            <img class="menu-item-img" src="food_pics/2_7-mares.jpg" alt="Caldo 7 Mares">
             <div class="menu-item-header">
               <span class="menu-item-name">Caldo 7 Mares</span>
               <span class="menu-item-price">$20.49</span>
@@ -1475,7 +1475,7 @@
         <div class="menu-items">
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/wings.png" alt="Hot Wings">
+            <img class="menu-item-img" src="food_pics/23_wings.jpg" alt="Hot Wings">
             <div class="menu-item-header">
               <span class="menu-item-name">Hot Wings</span>
             </div>
@@ -1485,7 +1485,7 @@
           </div>
 
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/carne-asada-fries.png" alt="Carne Asada Fries">
+            <img class="menu-item-img" src="food_pics/3_carne-asada-fries.jpg" alt="Carne Asada Fries">
             <div class="menu-item-header">
               <span class="menu-item-name">Carne Asada Fries</span>
               <span class="menu-item-price">$14.99</span>
@@ -1526,7 +1526,7 @@
             </div>
 
             <div class="menu-item">
-              <img class="menu-item-img" src="food_pics/huevos-a-la-mexicana.png" alt="Huevos a la Mexicana">
+              <img class="menu-item-img" src="food_pics/21_a-la-mexicana.jpg" alt="Huevos a la Mexicana">
               <div class="menu-item-header">
                 <span class="menu-item-name">A la Mexicana</span>
                 <span class="menu-item-price en-text" style="color:var(--cantera);">style option</span>
@@ -1537,7 +1537,7 @@
             </div>
 
             <div class="menu-item">
-              <img class="menu-item-img" src="food_pics/huevos-rancheros.png" alt="Huevos Rancheros">
+              <img class="menu-item-img" src="food_pics/11_huevos-rancheros.jpg" alt="Huevos Rancheros">
               <div class="menu-item-header">
                 <span class="menu-item-name">Rancheros</span>
                 <span class="menu-item-price en-text" style="color:var(--cantera);">style option</span>
@@ -1553,7 +1553,7 @@
         <!-- Desayuno Deluxe solo -->
         <div class="menu-items">
           <div class="menu-item">
-            <img class="menu-item-img" src="food_pics/desayuno-deluxe.png" alt="Desayuno Deluxe">
+            <img class="menu-item-img" src="food_pics/15_desayuno-deluxe.jpg" alt="Desayuno Deluxe">
             <div class="menu-item-header">
               <span class="menu-item-name">Desayuno Deluxe</span>
               <span class="menu-item-price">$13.99</span>
@@ -1598,6 +1598,7 @@
           </div>
           <div>
             <span style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:6px">Malteadas · $4.99</span>
+            <img src="food_pics/14_shakes.jpg" alt="Malteadas" style="width:100%;height:140px;object-fit:cover;margin-bottom:8px;">
             <ul style="font-size:13px;color:var(--text-mid);line-height:2;list-style:none;padding:0;">
               <li>Fresa</li>
               <li>Vainilla</li>
@@ -1788,7 +1789,7 @@
             <div class="info-block">
               <span class="info-label"><span class="en-text">Order Online</span><span class="es-text" style="display:none">Ordenar en Línea</span></span>
               <div class="info-value">
-                <a href="https://www.doordash.com" target="_blank" class="btn-primary" style="font-size:12px; padding:10px 24px; display:inline-block;">DoorDash</a>
+                <a href="https://www.doordash.com/store/la-bufa-mexican-restaurant-westminster-38933667/89595746/?event_type=autocomplete&pickup=false" target="_blank" class="btn-primary" style="font-size:12px; padding:10px 24px; display:inline-block;">DoorDash</a>
               </div>
             </div>
             <div class="info-block">
