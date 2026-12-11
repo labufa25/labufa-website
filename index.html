@@ -18,6 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --black: #121212;
+      --cactus: #2f7d32;
       --navy: #0d1f35;
       --navy-light: #1a3352;
       --cream: #f5edd8;
@@ -271,51 +273,41 @@
     .page.active { display: block; }
 
     /* ── HERO ── */
-    .hero {
-      position: relative;
-      height: 100vh;
-      min-height: 600px;
-      max-height: 900px;
-      overflow: hidden;
-    }
-
+    /* The whole image, nothing on top of it, on every screen size */
     .hero-img {
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
+      height: auto;
     }
 
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to right,
-        rgba(13,31,53,0.85) 0%,
-        rgba(13,31,53,0.5) 45%,
-        rgba(13,31,53,0.1) 70%,
-        rgba(13,31,53,0.0) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        rgba(13,31,53,0.0) 0%,
-        rgba(13,31,53,0.5) 80%,
-        rgba(13,31,53,0.8) 100%
-      );
-    }
-
+    /* Intro section below the image */
     .hero-content {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 3rem 3rem 4rem;
-      max-width: 1200px;
-      margin: 0 auto;
+      background: var(--black);
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border-top: 4px solid var(--cactus);
+      border-bottom: 4px solid var(--cactus);
     }
 
     .hero-text-wrap {
-      max-width: 480px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-tagline {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    /* Bigger screens: more space, headline on fewer lines */
+    @media (min-width: 769px) {
+      .hero-content { padding: 5rem 2rem; }
+      .hero-title br { display: none; }
+      .hero-title { text-wrap: balance; }
     }
 
     .hero-stamp {
@@ -938,10 +930,6 @@
       .hamburger { display: flex; }
       nav { position: relative; }
 
-      .hero { height: 60vh; min-height: 400px; max-height: 600px; }
-      .hero-img { object-position: center 35%; }
-      .hero-content { padding: 2rem 1.5rem 3rem; }
-
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .bento { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
@@ -1034,14 +1022,19 @@
 
     <!-- Hero -->
     <section class="hero">
-      <!-- Replace src with your actual hero image path -->
-      <img class="hero-img" src="gate_d303_1.jpg" alt="La Bufa Mexican Restaurant — Denver meets Zacatecas" />
-      <div class="hero-overlay"></div>
+      <img class="hero-img"
+        src="hero.jpg"
+        srcset="hero-960.jpg 960w, hero.jpg 1920w"
+        sizes="100vw"
+        width="1920" height="1080"
+        fetchpriority="high"
+        alt="La Bufa Mexican Restaurant logo between the Denver skyline and the Zacatecas cathedral at dusk, above a table of chilaquiles, asado de boda, tacos and gorditas" />
+
       <div class="hero-content">
         <div class="hero-text-wrap">
         <h1 class="hero-title">
-          <span class="en-text">Discover<br>the <em>Flavors</em><br>of Mexico</span>
-          <span class="es-text" style="display:none">Descubre<br>los <em>Sabores</em><br>de México</span>
+          <span class="en-text">Discover <br>the <em>Flavors </em><br>of Mexico</span>
+          <span class="es-text" style="display:none">Descubre <br>los <em>Sabores </em><br>de México</span>
         </h1>
         <p class="hero-tagline">
           <span class="en-text">Beyond the familiar — the flavors, stories, and traditions of Zacatecas, served in Westminster, Colorado.</span>
