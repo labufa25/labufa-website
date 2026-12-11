@@ -18,6 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --black: #121212;
+      --cactus: #2f7d32;
       --navy: #0d1f35;
       --navy-light: #1a3352;
       --cream: #f5edd8;
@@ -67,8 +69,45 @@
       font-size: 12px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
     .announcement span { color: var(--gold); margin: 0 6px; }
+
+    .social-icons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      color: var(--gold);
+      transition: color 0.2s;
+    }
+
+    .social-icons a:hover,
+    .social-icons a:focus-visible { color: var(--cream); }
+    .social-icons svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Desktop: message centered, icons on the right */
+    @media (min-width: 769px) {
+      .announcement {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        padding: 4px 2rem;
+      }
+      .announcement-msg { grid-column: 2; }
+      .social-icons { grid-column: 3; justify-self: end; }
+    }
 
     /* ── NAVIGATION ── */
     nav {
@@ -234,51 +273,41 @@
     .page.active { display: block; }
 
     /* ── HERO ── */
-    .hero {
-      position: relative;
-      height: 100vh;
-      min-height: 600px;
-      max-height: 900px;
-      overflow: hidden;
-    }
-
+    /* The whole image, nothing on top of it, on every screen size */
     .hero-img {
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
+      height: auto;
     }
 
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to right,
-        rgba(13,31,53,0.85) 0%,
-        rgba(13,31,53,0.5) 45%,
-        rgba(13,31,53,0.1) 70%,
-        rgba(13,31,53,0.0) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        rgba(13,31,53,0.0) 0%,
-        rgba(13,31,53,0.5) 80%,
-        rgba(13,31,53,0.8) 100%
-      );
-    }
-
+    /* Intro section below the image */
     .hero-content {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 3rem 3rem 4rem;
-      max-width: 1200px;
-      margin: 0 auto;
+      background: var(--black);
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border-top: 4px solid var(--cactus);
+      border-bottom: 4px solid var(--cactus);
     }
 
     .hero-text-wrap {
-      max-width: 480px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-tagline {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    /* Bigger screens: more space, headline on fewer lines */
+    @media (min-width: 769px) {
+      .hero-content { padding: 5rem 2rem; }
+      .hero-title br { display: none; }
+      .hero-title { text-wrap: balance; }
     }
 
     .hero-stamp {
@@ -542,9 +571,7 @@
       color: var(--cream);
     }
     .passport-stamp {
-      position: absolute;
-      bottom: 2rem;
-      right: 2rem;
+      margin: 1.5rem 0 0 auto;
       width: 70px;
       height: 70px;
       border: 2px solid rgba(200,151,58,0.4);
@@ -895,6 +922,18 @@
       text-align: right;
     }
 
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal{
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.7s ease-in-out, transform 0.7s ease-in-out;
+    }
+    .reveal.is-visible{
+      opacity: 1;
+      transform: none;
+    }
+    
+    
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       .nav-links { display: none; }
@@ -902,10 +941,6 @@
       .lang-toggle { display: flex; }
       .hamburger { display: flex; }
       nav { position: relative; }
-
-      .hero { height: 60vh; min-height: 400px; max-height: 600px; }
-      .hero-img { object-position: center 35%; }
-      .hero-content { padding: 2rem 1.5rem 3rem; }
 
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .bento { grid-template-columns: 1fr; }
@@ -924,10 +959,23 @@
 
   <!-- Announcement Bar -->
   <div class="announcement">
-    <span>✦</span>
-    <span class="en-text">Now Open · 7124 Federal Blvd, Westminster · Order via DoorDash</span>
-    <span class="es-text" style="display:none">Ahora Abierto · 7124 Federal Blvd, Westminster · Pide por DoorDash</span>
-    <span>✦</span>
+    <p class="announcement-msg">
+      <span>✦</span>
+      <span class="en-text">Now Open · 7124 Federal Blvd, Westminster · Order via DoorDash</span>
+      <span class="es-text" style="display:none">Ahora Abierto · 7124 Federal Blvd, Westminster · Pide por DoorDash</span>
+      <span>✦</span>
+    </p>
+    <div class="social-icons">
+      <a href="https://instagram.com/labufadenver" target="_blank" rel="noopener" aria-label="La Bufa on Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://tiktok.com/@labufadenver" target="_blank" rel="noopener" aria-label="La Bufa on TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.3 2.2 1.8 3.8 4 4v3.2c-1.5 0-2.9-.4-4-1.2V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.3a2.8 2.8 0 1 0 2 2.6V3z"/></svg>
+      </a>
+      <a href="https://facebook.com/labufadenver" target="_blank" rel="noopener" aria-label="La Bufa on Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+    </div>
   </div>
 
   <!-- Navigation -->
@@ -986,14 +1034,19 @@
 
     <!-- Hero -->
     <section class="hero">
-      <!-- Replace src with your actual hero image path -->
-      <img class="hero-img" src="gate_d303_1.jpg" alt="La Bufa Mexican Restaurant — Denver meets Zacatecas" />
-      <div class="hero-overlay"></div>
+      <img class="hero-img"
+        src="hero.jpg"
+        srcset="hero-960.jpg 960w, hero.jpg 1920w"
+        sizes="100vw"
+        width="1920" height="1080"
+        fetchpriority="high"
+        alt="La Bufa Mexican Restaurant logo between the Denver skyline and the Zacatecas cathedral at dusk, above a table of chilaquiles, asado de boda, tacos and gorditas" />
+
       <div class="hero-content">
         <div class="hero-text-wrap">
         <h1 class="hero-title">
-          <span class="en-text">Discover<br>the <em>Flavors</em><br>of Mexico</span>
-          <span class="es-text" style="display:none">Descubre<br>los <em>Sabores</em><br>de México</span>
+          <span class="en-text">Discover <br>the <em>Flavors </em><br>of Mexico</span>
+          <span class="es-text" style="display:none">Descubre <br>los <em>Sabores </em><br>de México</span>
         </h1>
         <p class="hero-tagline">
           <span class="en-text">Beyond the familiar — the flavors, stories, and traditions of Zacatecas, served in Westminster, Colorado.</span>
@@ -1034,7 +1087,7 @@
         <div class="feature-item">
           <span class="feature-icon">📍</span>
           <span class="feature-label">Westminster, CO</span>
-          <span class="feature-desc">7124 Federal Blvd · Mon–Thu 9AM–9PM · Fri 9AM–10PM · Sat–Sun 8AM–10PM</span>
+          <span class="feature-desc">7124 Federal Blvd · Open Daily 9AM–9PM</span>
         </div>
       </div>
     </div>
@@ -1090,9 +1143,7 @@
                 <div class="passport-row">
                   <span class="passport-key"><span class="en-text">Hours</span><span class="es-text" style="display:none">Horario</span></span>
                   <span class="passport-val" style="font-size:11px;line-height:1.6;">
-                    Mon–Wed &amp; Thu: 9AM–9PM<br>
-                    Fri: 9AM–10PM<br>
-                    Sat–Sun: 8AM–10PM
+                    Daily: 9AM–9PM
                   </span>
                 </div>
                 <div class="passport-row">
@@ -1153,8 +1204,8 @@
           <div class="section-inner" style="text-align:center;">
             <span class="section-eyebrow"><span class="en-text">What Our Guests Say</span><span class="es-text" style="display:none">Lo Que Dicen Nuestros Clientes</span></span>
             <h2 class="section-title" style="margin-bottom:0.5rem;">
-              <span class="en-text">4.2 ⭐ · 592 Google Reviews</span>
-              <span class="es-text" style="display:none">4.2 ⭐ · 592 Reseñas en Google</span>
+              <span class="en-text">4.2 ⭐ · 600+ Google Reviews</span>
+              <span class="es-text" style="display:none">4.2 ⭐ · Más de 600 Reseñas en Google</span>
             </h2>
             <p class="section-body" style="margin:0 auto 1.5rem;text-align:center;">
               <span class="en-text">We love hearing from you — every review helps us grow and share Zacatecas with more people.</span>
@@ -1797,9 +1848,7 @@
             <div class="info-block">
               <span class="info-label"><span class="en-text">Hours</span><span class="es-text" style="display:none">Horario</span></span>
               <div class="info-value" style="font-size:0.95rem;line-height:1.8;">
-                Mon · Tue · Wed · Thu<span style="float:right;padding-left:1rem;">9AM – 9PM</span><br>
-                Friday<span style="float:right;padding-left:1rem;">9AM – 10PM</span><br>
-                Saturday · Sunday<span style="float:right;padding-left:1rem;">8AM – 10PM</span>
+                <span class="en-text">Every Day</span><span class="es-text" style="display:none">Todos los Días</span> · 9AM – 9PM
               </div>
             </div>
             <div class="info-block">
@@ -2049,6 +2098,28 @@
         menu.classList.remove('open');
       }
     });
+  
+    // ── SCROLL ANIMATIONS ──
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(!reduceMotion){
+      const targets = document.querySelectorAll('.feature-item, .about-grid > *, .bento-cell, .menu-item, .blog-card');
+
+      const observer = new IntersectionObserver(function (entries){
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.20});
+
+      targets.forEach(function (el){
+        el.classList.add('reveal');
+        observer.observe(el);
+      });
+    }
+  
   </script>
 </body>
 </html>
